@@ -1,0 +1,283 @@
+/* Australian History Project - CSS Stylesheet */
+/* Australian Flag Inspired Color Scheme */
+
+:root {
+  --navy-primary: #012169;
+  --red-accent: #E4002B;
+  --white-bg: #ffffff;
+  --text-dark: #111111;
+  --light-gray: #f8f9fa;
+  --medium-gray: #6c757d;
+}
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--white-bg);
+  font-size: 16px;
+}
+
+/* Responsive Typography */
+h1 {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  color: var(--navy-primary);
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--navy-primary);
+  margin: 2rem 0 1rem 0;
+  border-bottom: 2px solid var(--red-accent);
+  padding-bottom: 0.5rem;
+}
+
+p {
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  margin-bottom: 1rem;
+  text-align: justify;
+}
+
+/* Header Styles */
+.main-header {
+  background: linear-gradient(135deg, var(--navy-primary) 0%, #1a4b8c 100%);
+  color: var(--white-bg);
+  text-align: center;
+  padding: 2rem 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.main-header h1 {
+  color: var(--white-bg);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  margin: 0;
+}
+
+/* Table of Contents Styles */
+.table-of-contents {
+  background-color: var(--light-gray);
+  border: 2px solid var(--navy-primary);
+  border-radius: 8px;
+  margin: 2rem;
+  padding: 1.5rem;
+  position: sticky;
+  top: 20px;
+  z-index: 100;
+}
+
+.table-of-contents h2 {
+  color: var(--navy-primary);
+  margin-top: 0;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--red-accent);
+  font-size: 1.3rem;
+}
+
+.table-of-contents ul {
+  list-style: none;
+  padding: 0;
+}
+
+.table-of-contents li {
+  margin: 0.5rem 0;
+}
+
+.table-of-contents a {
+  color: var(--navy-primary);
+  text-decoration: none;
+  padding: 0.5rem;
+  display: block;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.table-of-contents a:hover {
+  background-color: var(--red-accent);
+  color: var(--white-bg);
+  transform: translateX(5px);
+}
+
+/* Main Content Styles */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+section {
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background-color: var(--white-bg);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(1, 33, 105, 0.1);
+  border-left: 4px solid var(--red-accent);
+}
+
+section:target {
+  background-color: var(--light-gray);
+  border-left-color: var(--navy-primary);
+  transform: scale(1.02);
+  transition: all 0.3s ease;
+}
+
+/* Links */
+a {
+  color: var(--navy-primary);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--red-accent);
+  text-decoration: none;
+}
+
+/* Lists */
+ul, ol {
+  margin-left: 2rem;
+  margin-bottom: 1rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+/* Footer */
+footer {
+  background-color: var(--navy-primary);
+  color: var(--white-bg);
+  text-align: center;
+  padding: 2rem;
+  margin-top: 3rem;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* Mobile Responsive Design */
+@media screen and (max-width: 768px) {
+  .table-of-contents {
+    position: static;
+    margin: 1rem;
+    padding: 1rem;
+  }
+  
+  main {
+    padding: 1rem;
+  }
+  
+  section {
+    padding: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .main-header {
+    padding: 1.5rem 1rem;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+  }
+  
+  h2 {
+    font-size: 1.4rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+  
+  .table-of-contents {
+    margin: 0.5rem;
+    padding: 0.75rem;
+  }
+  
+  main {
+    padding: 0.5rem;
+  }
+  
+  section {
+    padding: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .main-header {
+    padding: 1rem 0.5rem;
+  }
+}
+
+/* Desktop-specific TOC positioning */
+@media screen and (min-width: 1200px) {
+  body {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    grid-template-areas: 
+      "header header"
+      "toc main"
+      "footer footer";
+    min-height: 100vh;
+  }
+  
+  .main-header {
+    grid-area: header;
+  }
+  
+  .table-of-contents {
+    grid-area: toc;
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+    margin: 2rem 1rem 2rem 2rem;
+  }
+  
+  main {
+    grid-area: main;
+    margin: 0;
+    padding: 2rem 2rem 2rem 1rem;
+  }
+  
+  footer {
+    grid-area: footer;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .table-of-contents {
+    position: static;
+    page-break-after: always;
+  }
+  
+  section {
+    page-break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid var(--medium-gray);
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+  
+  h1, h2 {
+    color: black;
+  }
+  
+  a {
+    color: black;
+    text-decoration: none;
+  }
+}
